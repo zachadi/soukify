@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --bg:             #FAFAF9;
+  --bg-card:        #FFFFFF;
+  --bg-input:       #FFFFFF;
+  --border:         #E2E8F0;
+  --text:           #1E293B;
+  --text-muted:     #64748B;
+  --text-faint:     #94A3B8;
+  --orange:         #F97316;
+  --orange-dark:    #EA6C0A;
+  --green:          #16A34A;
+  --sidebar:        #FFFFFF;
+  --sidebar-border: #F1F5F9;
+}
+
+.dark {
+  --bg:             #0F172A;
+  --bg-card:        #1E293B;
+  --bg-input:       #1E293B;
+  --border:         #334155;
+  --text:           #F1F5F9;
+  --text-muted:     #94A3B8;
+  --text-faint:     #64748B;
+  --orange:         #FB923C;
+  --orange-dark:    #F97316;
+  --green:          #22C55E;
+  --sidebar:        #1E293B;
+  --sidebar-border: #334155;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  @apply font-semibold px-6 py-3 rounded-xl transition-all duration-200 active:scale-95 cursor-pointer text-center inline-block;
+  background-color: var(--orange);
+  color: #fff;
+}
+.btn-primary:hover { background-color: var(--orange-dark); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-secondary {
+  @apply font-semibold px-6 py-3 rounded-xl transition-all duration-200 cursor-pointer text-center inline-block;
+  background-color: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+/* ── Card ── */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  @apply rounded-2xl shadow-sm;
+}
+
+/* ── Input ── */
+.input {
+  @apply w-full px-4 py-3 rounded-xl transition-all text-sm;
+  background-color: var(--bg-input);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange) 20%, transparent);
+}
+.input::placeholder { color: var(--text-faint); }
+.input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+select.input option {
+  background-color: var(--bg-card);
+  color: var(--text);
+}
+
+/* ── Label ── */
+.label {
+  @apply block text-sm font-medium mb-1.5;
+  color: var(--text-muted);
+}
+
+/* ── Nav link (sidebar) ── */
+.nav-link {
+  @apply flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm transition-all;
+  color: var(--text-muted);
+}
+.nav-link:hover {
+  background-color: color-mix(in srgb, var(--orange) 12%, transparent);
+  color: var(--orange);
+}
+.nav-link.active {
+  background-color: color-mix(in srgb, var(--orange) 12%, transparent);
+  color: var(--orange);
+}
